@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --win-bg: #008080;
+    --win-surface: #c0c0c0;
+    --win-surface-light: #dfdfdf;
+    --win-surface-dark: #808080;
+    --win-surface-darker: #404040;
+    --win-title-active: #000080;
+    --win-title-active-gradient: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+    --win-title-inactive: #808080;
+    --win-title-text: #ffffff;
+    --win-border-light: #ffffff;
+    --win-border-dark: #000000;
+    --win-text: #000000;
+    --win-accent: #ffcc00;
+    --win-neon: #00ff66;
+    --crt-color: rgba(18, 16, 16, 0);
+  }
+
+  /* Theme: Windows 95 Platinum */
+  [data-theme="win95"] {
+    --win-bg: #008080;
+    --win-surface: #c3c7cb;
+    --win-surface-light: #ffffff;
+    --win-surface-dark: #868a8e;
+    --win-surface-darker: #000000;
+    --win-title-active: #000080;
+    --win-title-active-gradient: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+    --win-title-text: #ffffff;
+  }
+
+  /* Theme: Vaporwave Sunset */
+  [data-theme="vaporwave"] {
+    --win-bg: #1c053a;
+    --win-surface: #2b1055;
+    --win-surface-light: #591a92;
+    --win-surface-dark: #120324;
+    --win-surface-darker: #080010;
+    --win-title-active: #ff007f;
+    --win-title-active-gradient: linear-gradient(90deg, #ff007f 0%, #7928ca 50%, #00f0ff 100%);
+    --win-title-text: #ffffff;
+    --win-border-light: #ff77e9;
+    --win-border-dark: #0f011d;
+    --win-text: #f0e6ff;
+    --win-accent: #00f0ff;
+    --win-neon: #ff007f;
+  }
+
+  /* Theme: MS-DOS Matrix */
+  [data-theme="dos"] {
+    --win-bg: #030d05;
+    --win-surface: #0a1f0d;
+    --win-surface-light: #16381b;
+    --win-surface-dark: #051006;
+    --win-surface-darker: #000000;
+    --win-title-active: #00ff66;
+    --win-title-active-gradient: linear-gradient(90deg, #003311 0%, #00aa44 100%);
+    --win-title-text: #00ff66;
+    --win-border-light: #00ff66;
+    --win-border-dark: #002200;
+    --win-text: #33ff77;
+    --win-accent: #00ff66;
+    --win-neon: #00ff66;
+  }
+
+  /* Theme: Cyberpunk Dark */
+  [data-theme="cyberpunk"] {
+    --win-bg: #0d1117;
+    --win-surface: #161b22;
+    --win-surface-light: #30363d;
+    --win-surface-dark: #090d13;
+    --win-surface-darker: #010409;
+    --win-title-active: #f78166;
+    --win-title-active-gradient: linear-gradient(90deg, #238636 0%, #1f6feb 100%);
+    --win-title-text: #ffffff;
+    --win-border-light: #388bfd;
+    --win-border-dark: #010409;
+    --win-text: #e6edf3;
+    --win-accent: #58a6ff;
+    --win-neon: #7ee787;
+  }
+}
+
+/* Font Classes */
+.font-pixel {
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+}
+
+.font-vt323 {
+  font-family: 'VT323', monospace;
+}
+
+.font-code {
+  font-family: 'Space Mono', monospace;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Classic Windows 3D Bevel Utilities */
+.win-outset {
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow: inset 1px 1px 0px #dfdfdf, inset -1px -1px 0px #808080;
+}
+
+.win-inset {
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0px #000000, inset -1px -1px 0px #dfdfdf;
+}
+
+.win-sunken {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.win-btn {
+  background-color: var(--win-surface);
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow: inset 1px 1px 0px #dfdfdf, inset -1px -1px 0px #808080;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.win-btn:hover {
+  background-color: #d6d6d6;
+}
+
+.win-btn:active, .win-btn-pressed {
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0px #808080, inset -1px -1px 0px #dfdfdf;
+  padding-top: calc(inherit + 1px);
+  transform: translate(1px, 1px);
+}
+
+/* Custom Windows Scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: #dfdfdf;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #c0c0c0,
+    #c0c0c0 2px,
+    #e8e8e8 2px,
+    #e8e8e8 4px
+  );
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow: inset 1px 1px 0px #dfdfdf, inset -1px -1px 0px #808080;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4d4d4;
+}
+
+::-webkit-scrollbar-button {
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* CRT Screen Scanline Overlay Effect */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.97; }
+  50% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+/* Retro Desktop Grid Wallpaper Texture */
+.retro-desktop-pattern {
+  background-color: var(--win-bg);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Retro Windows titlebar */
+.win-titlebar-active {
+  background: var(--win-title-active-gradient);
+  color: var(--win-title-text);
+}
+
+.win-titlebar-inactive {
+  background: var(--win-title-inactive);
+  color: #c0c0c0;
+}
+
+/* Blinking cursor animation */
+.blink-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Pixel Card Hover Effect */
+.pixel-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pixel-card:hover {
+  transform: translateY(-2px);
+}
